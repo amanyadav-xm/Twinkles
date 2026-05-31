@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Queen! 👑❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff2a5f;
+            --secondary-pink: #ff758f;
+            --dark-bg: #0b090a;
+            --card-bg: rgba(22, 22, 26, 0.7);
+            --neon-glow: 0 0 20px rgba(255, 42, 95, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #f8f9fa;
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Ambient Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Header */
+        header {
+            padding: 80px 20px 40px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            text-shadow: var(--neon-glow);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .music-btn {
+            background: linear-gradient(45deg, var(--primary-pink), var(--secondary-pink));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            box-shadow: var(--neon-glow);
+            font-size: 1rem;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--primary-pink);
+        }
+
+        /* Main Container layout */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 42, 95, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--secondary-pink);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Feature: Reason Generator */
+        .reason-box {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-pink);
+        }
+        .next-btn {
+            background: transparent;
+            border: 2px solid var(--secondary-pink);
+            color: var(--secondary-pink);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .next-btn:hover {
+            background: var(--secondary-pink);
+            color: #000;
+        }
+
+        /* Feature: Image Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 42, 95, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.04) rotate(1deg);
+            border-color: var(--primary-pink);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Feature: Timeline */
+        .timeline {
+            position: relative;
+            text-align: left;
+            padding-left: 20px;
+            border-left: 2px dashed var(--primary-pink);
+            margin: 20px 10px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '❤️';
+            position: absolute;
+            left: -31px;
+            top: 2px;
+            background: var(--dark-bg);
+            font-size: 0.9rem;
+        }
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-pink);
+            font-size: 0.9rem;
+        }
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 2px 0 5px 0;
+        }
+        .timeline-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        .timeline-img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 8px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Feature: Scratch Card */
+        .scratch-container {
+            position: relative;
+            width: 320px;
+            height: 160px;
+            margin: 20px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 42, 95, 0.2);
+        }
+
+        .scratch-secret {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #16161a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+            font-size: 1.1rem;
+            padding: 15px;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        /* Feature: Virtual Gift Box */
+        .gift-box {
+            font-size: 5rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            animation: wobble 2s infinite;
+        }
+        .gift-box:hover {
+            transform: scale(1.15);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: #1c1a22;
+            border: 2px solid var(--primary-pink);
+            border-radius: 20px;
+            padding: 30px;
+            z-index: 100;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            width: 85%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+        .modal.active {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100vw; height:100vh;
+            background: rgba(0,0,0,0.7);
+            z-index: 99;
+        }
+        .coupon {
+            border: 2px dashed var(--secondary-pink);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: rgba(255, 77, 109, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player (Replace source with her favorite song link if you have one) -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas for floating elements & confetti explosions -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <h1>Happy Birthday, My Beloved Tinkuuu! 🌹</h1>
+        <p class="subtitle">The universe shines a little brighter because you're in it.</p>
+        <button class="music-btn" onclick="toggleMusic()">🎵 Play Tinkuuu Track</button>
+    </header>
+
+    <div class="container">
+
+        <!-- Card 1: Main Letter -->
+        <div class="card">
+            <h2>Letter To My Favorite Human ✉️</h2>
+            <p style="line-height: 1.6; text-align: left; opacity: 0.95;">
+                Happy Birthday to the most irreplaceable woman in my life! Thinking about you brings an immediate smile to my face. 
+                You are my comfort zone, my best friend, and my biggest source of joy. Today is all about celebrating the gorgeous soul that you are. 
+                I hope this website acts as a little reminder of how profoundly you are loved every single second.
+            </p>
+        </div>
+
+        <!-- NEW OPTION ADDED - Card 2: Dedicated Photo Gallery Grid -->
+        <div class="card">
+            <h2>Our Favorite Moments 📸</h2>
+            <p style="font-size: 0.9rem; opacity: 0.6; margin-bottom: 10px;">Some of my absolute favorite views in the world.</p>
+            <div class="gallery-grid">
+                <!-- Change "pic1.jpg" etc. to match your real image filenames -->
+                <img class="gallery-img" src="https://i.postimg.cc/JzqfFbwN/Screenshot-20251002-170247-Instagram(1).jpg" alt="Our Memory 1">
+                <img class="gallery-img" src="" alt="Our Memory 2">
+                <img class="gallery-img" src="pic3.jpg" alt="Our Memory 3">
+                <img class="gallery-img" src="pic4.jpg" alt="Our Memory 4">
+            </div>
+        </div>
+
+        <!-- Card 3: Interactive Reasons -->
+        <div class="card">
+            <h2>Reasons why you are my Tinkuuu Behna 💡</h2>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Click the button below to see another reason!</p>
+            <div class="reason-box" id="reason-display">The One who cared about me and loves me the most .</div>
+            <button class="next-btn" onclick="nextReason()">Next Reason ✨</button>
+        </div>
+
+        <!-- Card 4: Interactive Timeline with mini-pics -->
+        <div class="card">
+            <h2>Our Little Journey ⏳</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">The Beginning</div>
+                    <div class="timeline-title">The First Time We Met</div>
+                    <img class="timeline-img" src="timeline1.jpg" alt="When we met">
+                    <div class="timeline-desc">The moment we met was on streets at bkt market on the day of bada mangal ,haven't any pics but remember that day .</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">A Sweet Milestone</div>
+                    <div class="timeline-title">Our First meet up</div>
+                    <img class="timeline-img" src="timeline2.jpg" alt="First date">
+                    <div class="timeline-desc">Butterflies in my stomach, endless conversations, and completely forgetting about the time.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Today & Beyond</div>
+                    <div class="timeline-title">Celebrating YOU</div>
+                    <div class="timeline-desc">Another amazing year older, and I am so blessed to be walking right by your side.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Scratch Secret Box -->
+        <div class="card">
+            <h2>Scratch to Reveal a Secret Note 🤫</h2>
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 12px;">Use your mouse or finger to scratch off the coating!</p>
+            <div class="scratch-container">
+                <div class="scratch-secret">
+                    <span>"My favorite place in the whole wide world is wrapped right inside your hugs. Happy Birthday! 🫂"</span>
+                </div>
+                <canvas id="scratch-canvas" width="320" height="160"></canvas>
+            </div>
+        </div>
+
+        <!-- Card 6: Interactive Gift Box -->
+        <div class="card">
+            <h2>A Small Token of My Love 🎁</h2>
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 15px;">Click the gift box below to open it!</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+        </div>
+
+    </div>
+
+    <!-- Gift Popup Modal -->
+    <div class="overlay" id="overlay" onclick="closeGift()"></div>
+    <div class="modal" id="gift-modal">
+        <h3 style="color: var(--primary-pink); font-size: 1.5rem; margin-bottom: 10px;">Surprise! 🎉</h3>
+        <p>You have unlocked a custom birthday coupon from me to you!</p>
+        <div class="coupon">
+            <p style="font-weight: bold; font-size: 1.1rem; color: #fff;">🎟️ OFFICIAL VOUCHER</p>
+            <p style="font-size: 0.9rem; margin-top: 5px; color: var(--secondary-pink);">Valid for: One Big Hug & Your Favorite Dinner(My Treat!)</p>
+        </div>
+        <button class="next-btn" style="margin-top: 20px; width: 100%;" onclick="closeGift()">Thank You! ❤️</button>
+    </div>
+
+    <script>
+        // --- 1. Music Control ---
+        const music = document.getElementById('bg-music');
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(e => console.log("Audio play blocked until user interacts."));
+                document.querySelector('.music-btn').innerText = "⏸️ Pause Music";
+            } else {
+                music.pause();
+                document.querySelector('.music-btn').innerText = "🎵 Play Romantic Track";
+            }
+        }
+
+        // --- 2. Interactive Reasons List ---
+        const reasons = [
+            "Your breathtaking smile that instantly cures any bad day.",
+            "The comforting way you listen whenever I need to vent.",
+            "Your beautiful heart and the pure kindness you show to everyone.",
+            "How cute you look when you laugh so hard you almost can't breathe.",
+            "The way you fiercely support my dreams and build me up.",
+            "Your incredible intelligence and wit that keeps me on my toes.",
+            "Simply because you are perfectly, unapologetically YOU."
+        ];
+        let currentReasonIdx = 0;
+        function nextReason() {
+            currentReasonIdx = (currentReasonIdx + 1) % reasons.length;
+            document.getElementById('reason-display').innerText = reasons[currentReasonIdx];
+            createConfettiBurst(window.innerWidth/2, window.innerHeight/2, 15);
+        }
+
+        // --- 3. Virtual Gift Modal ---
+        function openGift() {
+            document.getElementById('gift-modal').classList.add('active');
+            document.getElementById('overlay').style.display = 'block';
+            for(let i=0; i<4; i++) {
+                setTimeout(() => {
+                    createConfettiBurst(window.innerWidth / 2 + (Math.random()*200 - 100), window.innerHeight / 2, 40);
+                }, i * 150);
+            }
+        }
+        function closeGift() {
+            document.getElementById('gift-modal').classList.remove('active');
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // --- 4. Ambient Particle & Confetti Engine ---
+        const canvasBg = document.getElementById('bg-canvas');
+        const ctxBg = canvasBg.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvasBg.width = window.innerWidth;
+            canvasBg.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, isConfetti = false) {
+                this.x = x;
+                this.y = y;
+                this.isConfetti = isConfetti;
+                this.size = isConfetti ? Math.random() * 6 + 4 : Math.random() * 12 + 6;
+                this.speedX = isConfetti ? (Math.random() * 6 - 3) : (Math.random() * 0.6 - 0.3);
+                this.speedY = isConfetti ? (Math.random() * -6 - 2) : (Math.random() * -1 - 0.5);
+                this.gravity = isConfetti ? 0.15 : 0;
+                this.color = isConfetti ? 
+                    `hsl(${Math.random() * 360}, 100%, 65%)` : 
+                    (Math.random() > 0.5 ? '#ff2a5f' : '#ff758f');
+                this.opacity = 1;
+                this.fade = isConfetti ? 0.015 : 0;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += this.gravity;
+                if (this.isConfetti) {
+                    this.opacity -= this.fade;
+                } else if (this.y < -20) {
+                    this.y = canvasBg.height + 20;
+                    this.x = Math.random() * canvasBg.width;
+                }
+            }
+            draw() {
+                ctxBg.save();
+                ctxBg.globalAlpha = this.isConfetti ? this.opacity : 0.25;
+                ctxBg.fillStyle = this.color;
+                if (this.isConfetti) {
+                    ctxBg.fillRect(this.x, this.y, this.size, this.size);
+                } else {
+                    ctxBg.font = `${this.size}px Arial`;
+                    ctxBg.fillText('❤️', this.x, this.y);
+                }
+                ctxBg.restore();
+            }
+        }
+
+        for (let i = 0; i < 25; i++) {
+            particles.push(new Particle(Math.random() * canvasBg.width, Math.random() * canvasBg.height, false));
+        }
+
+        function createConfettiBurst(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, true));
+            }
+        }
+
+        function animate() {
+            ctxBg.clearRect(0, 0, canvasBg.width, canvasBg.height);
+            particles = particles.filter(p => !p.isConfetti || p.opacity > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- 5. Scratch Card Functionality ---
+        const sCanvas = document.getElementById('scratch-canvas');
+        const sCtx = sCanvas.getContext('2d');
+        let isDrawing = false;
+
+        sCtx.fillStyle = '#9e9e9e';
+        sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+        sCtx.fillStyle = '#ffffff';
+        sCtx.font = 'bold 16px sans-serif';
+        sCtx.textAlign = 'center';
+        sCtx.fillText('Scratch with Love ❤️', sCanvas.width / 2, sCanvas.height / 2 + 5);
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            const rect = sCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(x, y, 22, 0, Math.PI * 2);
+            sCtx.fill();
+        }
+
+        sCanvas.addEventListener('mousedown', () => isDrawing = true);
+        sCanvas.addEventListener('mouseup', () => isDrawing = false);
+        sCanvas.addEventListener('mousemove', scratch);
+        
+        sCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+        sCanvas.addEventListener('touchend', () => isDrawing = false);
+        sCanvas.addEventListener('touchmove', (e) => { scratch(e); e.preventDefault(); }, {passive: false});
+
+    </script>
+</body>
+</html>
